@@ -19,8 +19,8 @@ export function SiteShell() {
         <Hero />
         <ProcessSection />
         <ProductReserve />
-        <ProductStory />
         <ProductDetails />
+        <ProductStory />
       </main>
       <Footer />
       <BagDrawer />

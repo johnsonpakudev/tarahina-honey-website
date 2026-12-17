@@ -45,64 +45,6 @@ function useInView<T extends HTMLElement>(once = true) {
   return { ref, inView };
 }
 
-function HighlightCard({
-  index,
-  title,
-  body,
-  reducedMotion,
-}: {
-  index: number;
-  title: string;
-  body: string;
-  reducedMotion: boolean;
-}) {
-  const { ref, inView } = useInView<HTMLLIElement>();
-  const [expanded, setExpanded] = useState(false);
-
-  return (
-    <li
-      ref={ref}
-      className={`border-t border-gold/40 pt-5 transition-all duration-700 ease-out ${
-        reducedMotion || inView
-          ? "translate-y-0 opacity-100"
-          : "translate-y-6 opacity-0"
-      }`}
-      style={{
-        transitionDelay: reducedMotion ? "0ms" : `${index * 90}ms`,
-      }}
-    >
-      <button
-        type="button"
-        className="w-full cursor-pointer text-left md:cursor-default"
-        onClick={() => setExpanded((open) => !open)}
-        aria-expanded={expanded}
-      >
-        <div className="flex items-start justify-between gap-3">
-          <p className="text-[10px] tracking-[0.22em] text-gold uppercase">
-            {String(index + 1).padStart(2, "0")}
-          </p>
-          <span className="text-gold/80 md:hidden" aria-hidden="true">
-            {expanded ? "−" : "+"}
-          </span>
-        </div>
-        <h3 className="mt-3 font-serif text-xl tracking-wide text-ivory">
-          {title}
-        </h3>
-        <p
-          className={`mt-3 text-sm leading-relaxed font-light text-muted transition-all ${
-            expanded ? "" : "line-clamp-2 md:line-clamp-none"
-          }`}
-        >
-          {body}
-        </p>
-        <span className="mt-2 inline-block text-[10px] tracking-[0.18em] text-gold/80 uppercase md:hidden">
-          {expanded ? "Show less" : "Read more"}
-        </span>
-      </button>
-    </li>
-  );
-}
-
 export function ProductStory() {
   const reducedMotion = usePrefersReducedMotion();
   const { ref: introRef, inView: introInView } = useInView<HTMLDivElement>();
@@ -110,26 +52,51 @@ export function ProductStory() {
   return (
     <section
       id="story"
-      className="border-t border-slateborder/60 bg-obsidian px-5 py-20 sm:px-6 md:px-12 md:py-28"
+      className="border-t border-slateborder/60 bg-obsidian"
     >
-      <div className="mx-auto max-w-7xl">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-[11px] font-medium tracking-[0.26em] text-gold uppercase">
+      {/* Place header — Long Beach, Petre Bay, Rēkohu (CC BY-SA 4.0 · Johnragla) */}
+      <div className="relative aspect-[21/9] min-h-[280px] overflow-hidden sm:min-h-[340px] md:aspect-[3/1]">
+        <Image
+          src="/assets/images/rekohu-long-beach.jpg"
+          alt="Long Beach, Petre Bay looking north on the Chatham Islands (Rēkohu)"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[center_40%]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/35 to-obsidian/25" />
+
+        <div className="absolute inset-x-0 bottom-0 z-10 mx-auto flex max-w-7xl flex-col items-center px-5 pb-10 text-center sm:px-6 sm:pb-12 md:px-12">
+          <p className="text-[11px] font-medium tracking-[0.26em] text-gold uppercase drop-shadow">
             Chatham Islands · Rēkohu
           </p>
-          <h2 className="mt-4 font-serif text-3xl font-light tracking-tight text-ivory sm:text-4xl md:text-[2.75rem]">
+          <h2 className="mt-4 font-serif text-3xl font-light tracking-tight text-ivory drop-shadow sm:text-4xl md:text-[2.75rem]">
             {productStory.heading}
           </h2>
-          <p className="mt-4 text-[11px] tracking-[0.2em] text-muted uppercase">
+          <p className="mt-4 text-[11px] tracking-[0.2em] text-ivory/80 uppercase drop-shadow">
             Rēkohu · ~800 km east of New Zealand’s South Island
           </p>
           <div className="mx-auto mt-6 h-px w-24 bg-gold" />
+          <p className="mt-4 max-w-xl text-[10px] leading-relaxed tracking-wide text-ivory/55">
+            Photo: Long Beach, Petre Bay · Johnragla ·{" "}
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Long_Beach,_Petre_Bay_looking_north.jpg"
+              className="underline-offset-2 hover:text-gold hover:underline"
+              target="_blank"
+              rel="noreferrer"
+            >
+              CC BY-SA 4.0
+            </a>
+          </p>
         </div>
+      </div>
+
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 md:px-12 md:py-20">
 
         {/* A + light B: body + provenance image on desktop */}
         <div
           ref={introRef}
-          className={`mt-12 grid items-center gap-10 transition-all duration-700 ease-out lg:mt-16 lg:grid-cols-12 lg:gap-14 ${
+          className={`grid items-center gap-10 transition-all duration-700 ease-out lg:grid-cols-12 lg:gap-14 ${
             reducedMotion || introInView
               ? "translate-y-0 opacity-100"
               : "translate-y-5 opacity-0"
@@ -148,30 +115,19 @@ export function ProductStory() {
 
           <div className="relative -mx-5 aspect-[4/5] overflow-hidden border-y border-slateborder sm:mx-0 sm:border lg:col-span-6 lg:aspect-[5/6]">
             <Image
-              src="/assets/images/middle.jpeg"
-              alt="Ocean-formed patina on beeswax-sealed Tarahina honey"
+              src="/assets/images/Bees.jpg"
+              alt="Honeybees on comb with capped brood cells, pollen, and nectar"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover object-left sm:object-center"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-obsidian/50 via-transparent to-transparent" />
             <p className="absolute right-4 bottom-4 left-4 text-[10px] tracking-[0.2em] text-ivory/80 uppercase">
-              Provenance · Marine Patina
+              Provenance · Island Apiary
             </p>
           </div>
         </div>
 
-        <ul className="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-8 sm:mt-16 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3 lg:gap-10">
-          {productStory.highlights.map((item, index) => (
-            <HighlightCard
-              key={item.title}
-              index={index}
-              title={item.title}
-              body={item.body}
-              reducedMotion={reducedMotion}
-            />
-          ))}
-        </ul>
       </div>
     </section>
   );

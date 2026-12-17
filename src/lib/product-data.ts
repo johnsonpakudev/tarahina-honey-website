@@ -35,28 +35,6 @@ export const productStory = {
     "Harvested from the nectar of the endemic Tarahina tree (Dracophyllum arboreum)—a prehistoric “dragon-leaf” species found only on the Chatham Islands, ~800 km east of New Zealand’s South Island—this rare honey captures the pure, wildcrafted character of an ecosystem isolated for over 80 million years.",
     "Produced by Go Wild Apiary in a strictly Varroa-free, disease-free island sanctuary where no outside honey is permitted to enter, every batch is a direct expression of volcanic soils, peatland forests, and untouched coastal air. Whether matured beneath the sea in hand-dipped beeswax seals or crafted into freeze-dried culinary forms, it delivers an unmatched sense of place.",
   ],
-  highlights: [
-    {
-      title: "Endemic Floral Source",
-      body: "Sourced from Dracophyllum arboreum (Chatham Island grass tree / tarahinau), a native canopy tree found nowhere else on Earth.",
-    },
-    {
-      title: "Varroa-Free Sanctuary",
-      body: "Harvested from healthy island bees in a biosecure, disease-free environment—strictly no imported honey allowed on the islands.",
-    },
-    {
-      title: "Verified Bioactive Profile",
-      body: "Independently studied by the University of Waikato for its rich phenolic and flavonoid content, radical-scavenging antioxidant capacity, and natural hydrogen-peroxide enzymatic activity (distinct from Mānuka MGO pathways).",
-    },
-    {
-      title: "Elemental Provenance",
-      body: "Distinct trace-mineral fingerprint derived from the volcanic soils and endemic foliage of Rēkohu, providing an analytical signature of geographical origin.",
-    },
-    {
-      title: "Artisan & Chef-Led",
-      body: "Pioneered by chef and apiarist Kaai Silbery (Tainui, Ngāti Kahungunu, Ngāti Rākaipaaka) alongside Francesca Bonventre.",
-    },
-  ],
 };
 
 export const gallerySlides: GallerySlide[] = [
