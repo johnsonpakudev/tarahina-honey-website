@@ -10,16 +10,32 @@ import {
 } from "react";
 
 export type BagItem = {
-  editionId: string;
-  edition: string;
+  /** Composite: oceanEditionId-packageId */
+  skuId: string;
+  oceanEditionId: string;
+  oceanEdition: string;
+  packageId: string;
+  packageName: string;
+  label: string;
   price: number;
+  image: string;
   qty: number;
+};
+
+export type GiftOptions = {
+  isGift: boolean;
+  message: string;
+  wrapNote: boolean;
 };
 
 type BagContextValue = {
   items: BagItem[];
   isOpen: boolean;
-  checkoutConfirmed: boolean;
+  gift: GiftOptions;
+  checkoutError: string | null;
+  isCheckingOut: boolean;
+  selectedOceanId: string;
+  selectedPackageId: string;
   totalQty: number;
   subtotal: number;
   openBag: () => void;
@@ -27,7 +43,16 @@ type BagContextValue = {
   addItem: (item: Omit<BagItem, "qty">) => void;
   updateQty: (index: number, delta: number) => void;
   removeItem: (index: number) => void;
-  confirmCheckout: () => void;
+  setGift: (patch: Partial<GiftOptions>) => void;
+  setSelectedOceanId: (id: string) => void;
+  setSelectedPackageId: (id: string) => void;
+  startCheckout: () => Promise<void>;
+};
+
+const defaultGift: GiftOptions = {
+  isGift: false,
+  message: "",
+  wrapNote: false,
 };
 
 const BagContext = createContext<BagContextValue | null>(null);
@@ -35,10 +60,14 @@ const BagContext = createContext<BagContextValue | null>(null);
 export function BagProvider({ children }: { children: ReactNode }) {
   const [items, setItems] = useState<BagItem[]>([]);
   const [isOpen, setIsOpen] = useState(false);
-  const [checkoutConfirmed, setCheckoutConfirmed] = useState(false);
+  const [gift, setGiftState] = useState<GiftOptions>(defaultGift);
+  const [checkoutError, setCheckoutError] = useState<string | null>(null);
+  const [isCheckingOut, setIsCheckingOut] = useState(false);
+  const [selectedOceanId, setSelectedOceanId] = useState("cod");
+  const [selectedPackageId, setSelectedPackageId] = useState("single");
 
   const openBag = useCallback(() => {
-    setCheckoutConfirmed(false);
+    setCheckoutError(null);
     setIsOpen(true);
   }, []);
 
@@ -46,24 +75,21 @@ export function BagProvider({ children }: { children: ReactNode }) {
     setIsOpen(false);
   }, []);
 
-  const addItem = useCallback(
-    (item: Omit<BagItem, "qty">) => {
-      setItems((prev) => {
-        const existing = prev.find((entry) => entry.editionId === item.editionId);
-        if (existing) {
-          return prev.map((entry) =>
-            entry.editionId === item.editionId
-              ? { ...entry, qty: entry.qty + 1 }
-              : entry,
-          );
-        }
-        return [...prev, { ...item, qty: 1 }];
-      });
-      setCheckoutConfirmed(false);
-      setIsOpen(true);
-    },
-    [],
-  );
+  const addItem = useCallback((item: Omit<BagItem, "qty">) => {
+    setItems((prev) => {
+      const existing = prev.find((entry) => entry.skuId === item.skuId);
+      if (existing) {
+        return prev.map((entry) =>
+          entry.skuId === item.skuId
+            ? { ...entry, qty: entry.qty + 1 }
+            : entry,
+        );
+      }
+      return [...prev, { ...item, qty: 1 }];
+    });
+    setCheckoutError(null);
+    setIsOpen(true);
+  }, []);
 
   const updateQty = useCallback((index: number, delta: number) => {
     setItems((prev) => {
@@ -84,9 +110,53 @@ export function BagProvider({ children }: { children: ReactNode }) {
     setItems((prev) => prev.filter((_, i) => i !== index));
   }, []);
 
-  const confirmCheckout = useCallback(() => {
-    setCheckoutConfirmed(true);
+  const setGift = useCallback((patch: Partial<GiftOptions>) => {
+    setGiftState((prev) => ({ ...prev, ...patch }));
   }, []);
+
+  const startCheckout = useCallback(async () => {
+    if (items.length === 0 || isCheckingOut) return;
+
+    setIsCheckingOut(true);
+    setCheckoutError(null);
+
+    try {
+      const response = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: items.map((item) => ({
+            skuId: item.skuId,
+            oceanEditionId: item.oceanEditionId,
+            packageId: item.packageId,
+            qty: item.qty,
+          })),
+          gift: gift.isGift
+            ? {
+                message: gift.message.trim(),
+                wrapNote: gift.wrapNote,
+              }
+            : null,
+        }),
+      });
+
+      const data = (await response.json()) as {
+        url?: string;
+        error?: string;
+      };
+
+      if (!response.ok || !data.url) {
+        throw new Error(data.error ?? "Unable to start checkout.");
+      }
+
+      window.location.href = data.url;
+    } catch (error) {
+      setCheckoutError(
+        error instanceof Error ? error.message : "Unable to start checkout.",
+      );
+      setIsCheckingOut(false);
+    }
+  }, [gift, isCheckingOut, items]);
 
   const totalQty = useMemo(
     () => items.reduce((sum, item) => sum + item.qty, 0),
@@ -102,7 +172,11 @@ export function BagProvider({ children }: { children: ReactNode }) {
     () => ({
       items,
       isOpen,
-      checkoutConfirmed,
+      gift,
+      checkoutError,
+      isCheckingOut,
+      selectedOceanId,
+      selectedPackageId,
       totalQty,
       subtotal,
       openBag,
@@ -110,12 +184,19 @@ export function BagProvider({ children }: { children: ReactNode }) {
       addItem,
       updateQty,
       removeItem,
-      confirmCheckout,
+      setGift,
+      setSelectedOceanId,
+      setSelectedPackageId,
+      startCheckout,
     }),
     [
       items,
       isOpen,
-      checkoutConfirmed,
+      gift,
+      checkoutError,
+      isCheckingOut,
+      selectedOceanId,
+      selectedPackageId,
       totalQty,
       subtotal,
       openBag,
@@ -123,7 +204,8 @@ export function BagProvider({ children }: { children: ReactNode }) {
       addItem,
       updateQty,
       removeItem,
-      confirmCheckout,
+      setGift,
+      startCheckout,
     ],
   );
 

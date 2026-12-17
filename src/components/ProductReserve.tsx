@@ -7,23 +7,29 @@ import {
   PRODUCT_EYEBROW,
   PRODUCT_NAME,
   PRODUCT_SUBTITLE,
-  PRODUCT_TITLE,
-  editions,
+  RELEASE,
   formatMoney,
   gallerySlides,
+  packages,
+  skuId,
 } from "@/lib/product-data";
 
 export function ProductReserve() {
-  const { addItem } = useBag();
+  const {
+    addItem,
+    selectedOceanId,
+    selectedPackageId,
+    setSelectedOceanId,
+    setSelectedPackageId,
+  } = useBag();
   const sectionRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const [activeSlide, setActiveSlide] = useState(0);
-  const [selectedEditionId, setSelectedEditionId] = useState(editions[0].id);
 
   const slideCount = gallerySlides.length;
-  const selectedEdition =
-    editions.find((edition) => edition.id === selectedEditionId) ?? editions[0];
-  const slide = gallerySlides[activeSlide];
+  const selectedPackage =
+    packages.find((option) => option.id === selectedPackageId) ?? packages[0];
+  const slide = gallerySlides[activeSlide] ?? gallerySlides[0];
 
   useEffect(() => {
     const update = () => {
@@ -49,6 +55,13 @@ export function ProductReserve() {
       window.removeEventListener("resize", update);
     };
   }, [slideCount]);
+
+  useEffect(() => {
+    const next = gallerySlides[activeSlide];
+    if (next && next.id !== selectedOceanId) {
+      setSelectedOceanId(next.id);
+    }
+  }, [activeSlide, selectedOceanId, setSelectedOceanId]);
 
   const scrollToSlide = (index: number) => {
     const el = sectionRef.current;
@@ -122,7 +135,11 @@ export function ProductReserve() {
                 </a>
               </div>
 
-              <div className="space-y-1.5 border-t border-slateborder/70 pt-3 sm:pt-4">
+              <p className="border-t border-slateborder/70 pt-3 text-[10px] tracking-[0.14em] text-gold/90 uppercase sm:text-[11px]">
+                {RELEASE.remainingBottles} of {RELEASE.totalBottles} bottles left
+              </p>
+
+              <div className="space-y-1.5">
                 <p className="text-[10px] tracking-[0.2em] text-gold/90 uppercase">
                   {slide.caption} · {slide.title}
                 </p>
@@ -130,19 +147,19 @@ export function ProductReserve() {
                   {slide.description}
                 </p>
                 <p className="pt-1 text-sm tracking-wider text-ivory/90 sm:text-base">
-                  {formatMoney(selectedEdition.price)}
+                  {formatMoney(selectedPackage.price)}
                 </p>
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-2 sm:gap-3">
-              {editions.map((edition) => {
-                const active = edition.id === selectedEditionId;
+              {packages.map((option) => {
+                const active = option.id === selectedPackageId;
                 return (
                   <button
-                    key={edition.id}
+                    key={option.id}
                     type="button"
-                    onClick={() => setSelectedEditionId(edition.id)}
+                    onClick={() => setSelectedPackageId(option.id)}
                     className={`cursor-pointer border px-3 py-3 text-left transition-all backdrop-blur-sm ${
                       active
                         ? "border-gold bg-charcoal/90"
@@ -151,23 +168,32 @@ export function ProductReserve() {
                     aria-pressed={active}
                   >
                     <div className="text-[10px] font-medium tracking-[0.14em] text-ivory uppercase sm:text-xs">
-                      {edition.name}
+                      {option.name}
                     </div>
                     <div className="mt-1 text-[10px] text-muted sm:text-[11px]">
-                      {edition.detail}
+                      {option.detail}
                     </div>
                   </button>
                 );
               })}
             </div>
 
+            <p className="text-[11px] leading-relaxed font-light text-muted">
+              {selectedPackage.explanation}
+            </p>
+
             <button
               type="button"
               onClick={() =>
                 addItem({
-                  editionId: selectedEdition.id,
-                  edition: `${PRODUCT_TITLE} — ${selectedEdition.name} · ${slide.title}`,
-                  price: selectedEdition.price,
+                  skuId: skuId(slide.id, selectedPackage.id),
+                  oceanEditionId: slide.id,
+                  oceanEdition: slide.title,
+                  packageId: selectedPackage.id,
+                  packageName: selectedPackage.name,
+                  label: `${PRODUCT_NAME} — ${slide.title} · ${selectedPackage.name}`,
+                  price: selectedPackage.price,
+                  image: slide.image,
                 })
               }
               className="w-full cursor-pointer bg-gold py-3.5 text-[11px] font-medium tracking-[0.26em] text-obsidian uppercase transition-colors duration-300 hover:bg-goldhover sm:py-4 sm:text-xs"

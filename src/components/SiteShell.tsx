@@ -9,6 +9,7 @@ import { ProcessSection } from "@/components/ProcessSection";
 import { ProductDetails } from "@/components/ProductDetails";
 import { ProductReserve } from "@/components/ProductReserve";
 import { ProductStory } from "@/components/ProductStory";
+import { StickyBuyBar } from "@/components/StickyBuyBar";
 
 export function SiteShell() {
   return (
@@ -23,6 +24,7 @@ export function SiteShell() {
         <ProductStory />
       </main>
       <Footer />
+      <StickyBuyBar />
       <BagDrawer />
     </BagProvider>
   );

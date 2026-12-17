@@ -2,8 +2,8 @@ const footerLinks = [
   { href: "#origin", label: "Origin" },
   { href: "#process", label: "Process" },
   { href: "#reserve", label: "Reserve" },
-  { href: "#story", label: "Story" },
   { href: "#details", label: "Details" },
+  { href: "#story", label: "Story" },
 ] as const;
 
 export function Footer() {

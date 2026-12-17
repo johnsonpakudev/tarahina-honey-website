@@ -28,12 +28,18 @@ export function Hero() {
           <p className="max-w-md text-base leading-relaxed font-light tracking-wide text-muted md:text-lg">
             Ocean-aged in beeswax-sealed glass
           </p>
-          <div className="pt-2 sm:pt-4">
+          <div className="flex flex-wrap items-center gap-3 pt-2 sm:gap-4 sm:pt-4">
             <a
               href="#reserve"
-              className="inline-block border border-gold px-7 py-3.5 text-[10px] font-medium tracking-[0.24em] text-ivory uppercase transition-all duration-300 hover:bg-gold hover:text-obsidian sm:px-8 sm:py-4 sm:text-[11px]"
+              className="inline-block bg-gold px-7 py-3.5 text-[10px] font-medium tracking-[0.24em] text-obsidian uppercase transition-colors duration-300 hover:bg-goldhover sm:px-8 sm:py-4 sm:text-[11px]"
             >
-              Explore the Harvest
+              Reserve a Bottle
+            </a>
+            <a
+              href="#process"
+              className="inline-block border border-gold/70 px-7 py-3.5 text-[10px] font-medium tracking-[0.24em] text-ivory uppercase transition-all duration-300 hover:border-gold hover:bg-gold/10 sm:px-8 sm:py-4 sm:text-[11px]"
+            >
+              See the Process
             </a>
           </div>
         </div>
