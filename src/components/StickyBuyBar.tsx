@@ -48,7 +48,7 @@ export function StickyBuyBar() {
       }`}
       aria-hidden={!visible}
     >
-      <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
         <div className="min-w-0 flex-1">
           <p className="truncate text-[10px] tracking-[0.16em] text-gold uppercase">
             {ocean.caption}

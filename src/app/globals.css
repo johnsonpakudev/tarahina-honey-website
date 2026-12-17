@@ -16,6 +16,7 @@
 
 :root {
   --nav-h: 4.25rem; /* 68px: mobile nav + hairline */
+  --reserve-panel-h: calc(100dvh - var(--nav-h));
 }
 
 @media (min-width: 640px) {
@@ -30,6 +31,35 @@ html {
 
 #reserve {
   scroll-margin-top: var(--nav-h);
+}
+
+/* Mobile: one natural product block — no multi-viewport sticky trap */
+.reserve-section {
+  height: auto;
+  min-height: var(--reserve-panel-h);
+}
+
+.reserve-panel {
+  position: relative;
+  display: flex;
+  min-height: var(--reserve-panel-h);
+  flex-direction: column;
+}
+
+/* Desktop: keep scroll-scrub sticky stage */
+@media (min-width: 1024px) {
+  .reserve-section {
+    height: calc(var(--reserve-slides, 4) * var(--reserve-panel-h));
+    min-height: 0;
+  }
+
+  .reserve-panel {
+    position: sticky;
+    top: var(--nav-h);
+    display: block;
+    height: var(--reserve-panel-h);
+    min-height: 0;
+  }
 }
 
 body {
