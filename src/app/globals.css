@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0e1113;
+  --color-abyss: #0c1116;
+  --color-charcoal: #14181c;
+  --color-slateborder: #242a30;
+  --color-ivory: #f5f1e8;
+  --color-muted: #9aa3ac;
+  --color-gold: #c69c4e;
+  --color-goldhover: #d4ac60;
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+:root {
+  --nav-h: 4.25rem; /* 68px: mobile nav + hairline */
+}
+
+@media (min-width: 640px) {
+  :root {
+    --nav-h: 5.25rem; /* 84px: sm nav + hairline */
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+#reserve {
+  scroll-margin-top: var(--nav-h);
+}
+
+body {
+  background-color: var(--color-obsidian);
+  color: var(--color-ivory);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--color-gold);
+  color: var(--color-obsidian);
+}
+
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.015;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.8) 1px, transparent 0);
+  background-size: 24px 24px;
+  /* Keep film grain off the hero so the media stays clean */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 100svh, #000 100svh);
+  mask-image: linear-gradient(to bottom, transparent 0, transparent 100svh, #000 100svh);
+}
+
+.light-rays {
+  position: absolute;
+  inset: -20%;
+  background: conic-gradient(
+    from 165deg at 58% 0%,
+    transparent 0deg,
+    rgba(78, 152, 178, 0.14) 7deg,
+    transparent 15deg,
+    rgba(110, 185, 205, 0.09) 22deg,
+    transparent 30deg,
+    rgba(78, 152, 178, 0.12) 38deg,
+    transparent 48deg
+  );
+  filter: blur(18px);
+  animation: swayRays 14s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes swayRays {
+  0% {
+    transform: rotate(-2.5deg) translateX(-1%);
+    opacity: 0.8;
+  }
+  100% {
+    transform: rotate(2.5deg) translateX(1.5%);
+    opacity: 1;
+  }
+}
+
+.bottle-float {
+  animation: floatGentle 8s ease-in-out infinite;
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0e1113;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #242a30;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c69c4e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .light-rays,
+  .bottle-float {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
